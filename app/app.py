@@ -1,10 +1,11 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, redirect
 from pymongo import MongoClient
 from google import genai
 import os
 from dotenv import load_dotenv
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
+import datetime
 
 app = Flask(__name__)
 load_dotenv()
@@ -12,25 +13,44 @@ load_dotenv()
 key = os.environ['GEMINI_API_KEY']
 
 uri = "mongodb+srv://bhattaraid514_db_user:tAbzXsJCz0er8r6P@cluster0.tgg9lro.mongodb.net/?appName=Cluster0"
-# Create a new client and connect to the server
 client = MongoClient(uri, server_api=ServerApi('1'))
-# Send a ping to confirm a successful connection
+
+# Ping server to confirm connection
 try:
     client.admin.command('ping')
-    print("Pinged your deployment. You successfully connected to MongoDB!")
-
-    db = client["test_db"]
-    collection = db["users"]
-
-
+    print("Connected to MongoDB successfully!")
 except Exception as e:
-    print(e)
+    print("Could not connect to MongoDB:", e)
 
-    
-usr = None
+# Choose database and collection
+db = client["test_db"]
+jobs_collection = db["jobs"]
+user_db = client["citizen_db"]
+citizens_collection = user_db["citizens"]
+
+
+def fetch_jobs_as_text():
+    jobs = jobs_collection.find()
+
+    output_lines = []
+
+    for job in jobs:
+        title = job.get("title", "N/A")
+        duration = job.get("duration", "N/A")
+
+        line = f"job: {title}, duration: {duration};"
+        output_lines.append(line)
+
+    # Join all jobs into one text block
+    return "\n".join(output_lines)
+
 
 @app.route("/", methods=["POST", "GET"])
 def home():
+    return render_template("index.html")
+
+@app.route("/api/generate", methods=["POST"])
+def prompt():
     if request.method == "POST":
         name = request.form.get('name')
         email = request.form.get('email')
@@ -50,60 +70,80 @@ def home():
         print(f"Gender: {gender}")
         print(f"State: {state}")
 
-        # Return JSON response (optional)
-        return jsonify({
-            "message": "Information received successfully",
-            "data": {
-                "name": name,
-                "email": email,
-                "phone": phone,
-                "address": address,
-                "dob": dob,
-                "gender": gender,
-                "state": state
-            }
-        })
-    # client = genai.Client(api_key=key)
-    # response = client.models.generate_content(
-    #     model="gemini-2.5-flash", contents="Explain how AI works in a few words"
-    # )
-    return render_template("index.html")
-
-@app.route("/api/generate", methods=["POST"])
-def prompt():
-    name = request.form.get('name')
-    email = request.form.get('email')
-    phone = request.form.get('phone')
-    address = request.form.get('address')
-    dob = request.form.get('dob')
-    gender = request.form.get('gender')
-    state = request.form.get('state')
-
-    # Debug print
-    print("Received Info:")
-    print(f"Name: {name}")
-    print(f"Email: {email}")
-    print(f"Phone: {phone}")
-    print(f"Address: {address}")
-    print(f"DOB: {dob}")
-    print(f"Gender: {gender}")
-    print(f"State: {state}")
-
-    # Return JSON response (optional)
-    return jsonify({
-        "message": "Information received successfully",
-        "data": {
+        user_data = {
             "name": name,
             "email": email,
             "phone": phone,
             "address": address,
             "dob": dob,
             "gender": gender,
-            "state": state
-        }
-    })
+            "state": state,
+            "created_at": datetime.utcnow()
+        }   
+
+        citizens_collection.insert_one(user_data)
 
 
+        client = genai.Client(api_key=key)
+        text_output = fetch_jobs_as_text()
+        response = client.models.generate_content(
+            model="gemini-2.5-flash", contents=f"""You are a career guidance assistant working for a government employment portal.
+
+            Your task is to help users identify suitable job types based on their background among the jobs given to you
+
+            First, analyze the user's message.
+            Then suggest max 5 suitable jobs from the job pool.
+            For each job type, provide: 
+            # Job title
+            # duration
+            # type of job remote or offline
+            # salary
+            # phone number, email
+            
+            Sugest the jobs in descending order of relevance
+            JOBS:
+            {fetch_jobs_as_text()}
+
+            USER DATA:
+            gender: {gender}, dob: {dob}, Education level: {}, Skills: {}, Interests: {}
+            """
+        )
+        return render_template("response.html", text=response.text)
+
+@app.route("/admin", methods=["POST", "GET"])
+def adminPage():
+
+    if request.method == "GET":
+        return render_template("admin.html")
+    else:
+        job_data = {
+        "title": request.form.get("title"),
+        "duration": request.form.get("duration"),
+        "job_type": request.form.get("job_type"),  # remote / offline
+        "qualification": request.form.get("qualification"),
+        "skills": [skill.strip() for skill in request.form.get("skills", "").split(",")],
+        "salary": request.form.get("salary"),
+        "contact": {
+            "phone": request.form.get("phone"),
+            "email": request.form.get("email")
+        },
+        "special_criteria": request.form.get("criteria"),
+        "created_at": datetime.utcnow(),
+        "status": "active"
+    }
+        jobs_collection.insert_one(job_data)
+        return redirect("/admin")  # or success page
+
+
+
+        # Job title
+        # duration
+        # type remote or offline
+        # qualification
+        # skill
+        # salary
+        # phone number, email
+        # special criteria
 
 if __name__ == "__main__":
     app.run(debug=True)

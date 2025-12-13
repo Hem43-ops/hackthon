@@ -18,7 +18,7 @@ def add():
     data = request.get_json()  # parse JSON from request body
     name = data.get("name")
 
-    return jsonify({"message": f"Hello, {name}!"})
+    return jsonify({"message is": f"Hello, {name}!"})
 
 
 

@@ -1,11 +1,10 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, jsonify
 from pymongo import MongoClient
 from google import genai
 import os
 from dotenv import load_dotenv
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
-import datetime
 
 app = Flask(__name__)
 load_dotenv()
@@ -77,8 +76,7 @@ def prompt():
             "address": address,
             "dob": dob,
             "gender": gender,
-            "state": state,
-            "created_at": datetime.utcnow()
+            "state": state
         }   
 
         citizens_collection.insert_one(user_data)
@@ -105,7 +103,7 @@ def prompt():
             {fetch_jobs_as_text()}
 
             USER DATA:
-            gender: {gender}, dob: {dob}, Education level: {}, Skills: {}, Interests: {}
+            gender: {gender}, dob: {dob}, Education level: , Skills: , Interests: , area 
             """
         )
         return render_template("response.html", text=response.text)
@@ -128,8 +126,8 @@ def adminPage():
             "email": request.form.get("email")
         },
         "special_criteria": request.form.get("criteria"),
-        "created_at": datetime.utcnow(),
-        "status": "active"
+        "status": "active",
+        "area": request.form.get("email")
     }
         jobs_collection.insert_one(job_data)
         return redirect("/admin")  # or success page
@@ -144,6 +142,33 @@ def adminPage():
         # salary
         # phone number, email
         # special criteria
+
+@app.route("/admin/login", methods=["POST"])
+def admin_login():
+    print("HERE")
+    data = request.get_json()
+
+    if not data:
+        return jsonify({"success": False}), 400
+
+    login_id = data.get("loginId")
+    password = data.get("password")
+
+    # Basic validation
+    if not login_id or not password:
+        return jsonify({"success": False}), 400
+
+    # AUTH CHECK
+    if login_id == "HEM" and password == "12345678":
+        return jsonify({"success": True})
+
+    return jsonify({"success": False})
+
+
+@app.route("/admin/dashboard")
+def admin_dashboard():
+    return render_template("admin.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)

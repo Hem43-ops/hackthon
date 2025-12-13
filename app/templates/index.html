@@ -3,23 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Government Smart Portal</title>
-  <!-- Bootstrap CSS -->
+  <title>GovSmart Portal - Enhanced</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-    
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+ 
 </head>
 <body>
 
-  <!--Header -->
   <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container-fluid">
-      <a class="title" href="#">GovSmart Portal</a>
+      <a class="title" href="#">🏛️ GovSmart Portal</a>
     </div>
   </nav>
 
-  <!-- Navigation Tabs -->
   <div class="container mt-4">
     <ul class="nav nav-pills nav-fill gap-2 p-1 small rounded-5 shadow-sm" role="tablist">
       <li class="nav-item" role="presentation">
@@ -29,82 +25,131 @@
         <button class="nav-link rounded-5" id="info-tab" data-bs-toggle="tab" data-bs-target="#info-pane" type="button" role="tab">Information</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link rounded-5" id="feedback-tab" data-bs-toggle="tab" data-bs-target="#feedback-pane" type="button" role="tab">Feedback</button>
-    
+        <button class="nav-link rounded-5" id="careers-tab" data-bs-toggle="tab" data-bs-target="#careers-pane" type="button" role="tab">Career Trends</button>
       </li>
-
       <li class="nav-item" role="presentation">
-      
-         <!-- Admin Button -->
-<button class="nav-link rounded-5" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
-  Admin
-</button>
-
-
-      
-
-        </li>
+        <button class="nav-link rounded-5" id="feedback-tab" data-bs-toggle="tab" data-bs-target="#feedback-pane" type="button" role="tab">Feedback</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link rounded-5" data-bs-toggle="modal" data-bs-target="#adminLoginModal">Admin</button>
+      </li>
     </ul>
   </div>
 
-  <!-- Tab Content -->
   <div class="tab-content container mt-4">
     <!-- Home Section -->
     <div class="tab-pane fade show active" id="home-pane" role="tabpanel">
-      <h2 class="text-center sliding-title">Welcome to GovSmart Portal</h2>
-      <p class="text-center mt-3">This portal provides citizens with easy access to government services, announcements, and updates.</p>
+      <div class="hero-section text-center">
+        <h2 class="mb-4" style="color: var(--primary);">Welcome to GovSmart Portal</h2>
+        <p class="lead" style="color: #64748b;">Your gateway to government services, career insights, and citizen engagement.</p>
+        <div class="row mt-5">
+          <div class="col-md-4">
+            <div class="p-4">
+              <div class="fs-1 mb-3">📋</div>
+              <h5>Easy Registration</h5>
+              <p class="text-muted">Submit your information securely</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4">
+              <div class="fs-1 mb-3">💼</div>
+              <h5>Career Insights</h5>
+              <p class="text-muted">Explore trending jobs worldwide</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-4">
+              <div class="fs-1 mb-3">💬</div>
+              <h5>Your Voice Matters</h5>
+              <p class="text-muted">Share feedback with us</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Information Section -->
     <div class="tab-pane fade" id="info-pane" role="tabpanel">
       <h2 class="text-center mb-4 sliding-title">User Information Form</h2>
       <div class="card shadow-sm">
-        <div class="card-body">
-          <form method="POST" action="/api/generate">
-            <div class="mb-3">
-              <label for="name" class="form-label">Full Name</label>
-              <input type="text" class="form-control" id="name" placeholder="Enter your full name" name="name" required>
+        <div class="card-body p-4">
+          <div id="formAlert"></div>
+          <form id="userForm" method="POST" action="/api/generate">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="name" class="form-label fw-bold">Full Name *</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="email" class="form-label fw-bold">Email Address *</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="phone" class="form-label fw-bold">Phone Number *</label>
+                <input type="tel" class="form-control" id="phone" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="dob" class="form-label fw-bold">Date of Birth</label>
+                <input type="date" class="form-control" id="dob">
+              </div>
             </div>
             <div class="mb-3">
-              <label for="email" class="form-label">Email Address</label>
-              <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
-            </div>
-            <div class="mb-3">
-              <label for="phone" class="form-label">Phone Number</label>
-              <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required>
-            </div>
-            <div class="mb-3">
-              <label for="address" class="form-label">Address</label>
+              <label for="address" class="form-label fw-bold">Address</label>
               <textarea class="form-control" id="address" rows="2" placeholder="Enter your address"></textarea>
             </div>
-            <div class="mb-3">
-              <label for="dob" class="form-label">Date of Birth</label>
-              <input type="date" class="form-control" id="dob">
-            </div>
-            <div class="mb-3">
-              <label for="gender" class="form-label">Gender</label>
-              <select class="form-select" id="gender">
-                <option selected disabled>Choose...</option>
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="mb-3">
-              <label for="state" class="form-label">State</label>
-              <select class="form-select" id="state">
-                <option selected disabled>Select your state</option>
-                <option>Odisha</option>
-                <option>Maharashtra</option>
-                <option>Delhi</option>
-                <option>Karnataka</option>
-                <option>Tamil Nadu</option>
-              </select>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="gender" class="form-label fw-bold">Gender</label>
+                <select class="form-select" id="gender">
+                  <option selected disabled>Choose...</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="state" class="form-label fw-bold">State</label>
+                <select class="form-select" id="state">
+                  <option selected disabled>Select your state</option>
+                  <option>Odisha</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi</option>
+                  <option>Karnataka</option>
+                  <option>Tamil Nadu</option>
+                </select>
+              </div>
             </div>
             <div class="d-grid">
-              <button type="submit" class="btn btn-success btn-lg pulse-button">Save Information</button>
+              <button type="submit" class="btn btn-success btn-lg pulse-button">
+                <span id="submitBtnText">💾 Save Information</span>
+                <span id="submitBtnSpinner" class="d-none spinner-border spinner-border-sm ms-2"></span>
+              </button>
             </div>
           </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Trends Section -->
+    <div class="tab-pane fade" id="careers-pane" role="tabpanel">
+      <h2 class="text-center mb-4 sliding-title">🌍 Popular Jobs Worldwide</h2>
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <div id="jobsLoading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 text-muted">Fetching latest career trends...</p>
+          </div>
+          <div id="jobsContent" class="d-none">
+            <div id="jobsList"></div>
+          </div>
+          <div id="jobsError" class="alert alert-warning d-none">
+            <strong>⚠️ Unable to fetch live job data.</strong> Here are some trending careers:
+            <div class="mt-3" id="fallbackJobs"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -113,14 +158,23 @@
     <div class="tab-pane fade" id="feedback-pane" role="tabpanel">
       <h2 class="text-center mb-4 sliding-title">Citizen Feedback Form</h2>
       <div class="card shadow-sm">
-        <div class="card-body">
-          <form method="POST" action="/api/generate">
+        <div class="card-body p-4">
+          <div id="feedbackAlert"></div>
+          <form id="feedbackForm">
             <div class="mb-3">
-              <label for="feedback" class="form-label">Your Feedback / Suggestions</label>
-              <textarea class="form-control fade-textarea" id="feedback" rows="5" placeholder="Enter your feedback here..."></textarea>
+              <label for="feedbackName" class="form-label fw-bold">Your Name (Optional)</label>
+              <input type="text" class="form-control" id="feedbackName" placeholder="Enter your name">
+            </div>
+            <div class="mb-3">
+              <label for="feedback" class="form-label fw-bold">Your Feedback / Suggestions *</label>
+              <textarea class="form-control" id="feedback" rows="6" placeholder="Share your thoughts, suggestions, or concerns..." required></textarea>
+              <div class="form-text">Your feedback helps us improve our services</div>
             </div>
             <div class="d-grid">
-              <button type="submit" class="btn btn-primary btn-lg pulse-button">Submit Feedback</button>
+              <button type="submit" class="btn btn-primary btn-lg pulse-button">
+                <span id="feedbackBtnText">📨 Submit Feedback</span>
+                <span id="feedbackBtnSpinner" class="d-none spinner-border spinner-border-sm ms-2"></span>
+              </button>
             </div>
           </form>
         </div>
@@ -128,39 +182,178 @@
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="text-white text-center py-3 mt-5">
-    © 2025 Government Smart Portal | All Rights Reserved
+  <footer class="text-white text-center py-3">
+    © 2025 GovSmart Portal | All Rights Reserved
   </footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
   <!-- Admin Login Modal -->
-<div class="modal fade" id="adminLoginModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-
-      <div class="modal-header">
-        <h5 class="modal-title">🔐 Admin Login</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+  <div class="modal fade" id="adminLoginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 20px;">
+        <div class="modal-header" style="background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white;">
+          <h5 class="modal-title">🔐 Admin Login</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="text" id="loginId" class="form-control mb-3" placeholder="Login ID">
+          <input type="password" id="password" class="form-control mb-3" placeholder="Password">
+          <p id="loginError" class="text-danger text-center"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary rounded-pill" onclick="loginAdmin()">
+            <span id="loginBtnText">Login</span>
+            <span id="loginBtnSpinner" class="d-none spinner-border spinner-border-sm ms-2"></span>
+          </button>
+        </div>
       </div>
-
-      <div class="modal-body">
-        <input type="text" id="loginId" class="form-control mb-3" placeholder="Login ID">
-        <input type="password" id="password" class="form-control mb-3" placeholder="Password">
-        <p id="loginError" class="text-danger text-center"></p>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="loginAdmin()">Login</button>
-      </div>
-
     </div>
   </div>
-</div>
-<script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script>
+    // Error Handling Helper Functions
+    function showAlert(elementId, message, type = 'success') {
+      const alertDiv = document.getElementById(elementId);
+      alertDiv.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+      setTimeout(() => alertDiv.innerHTML = '', 5000);
+    }
+
+    function handleError(error, context) {
+      console.error(`Error in ${context}:`, error);
+      let userMessage = 'An unexpected error occurred. Please try again.';
+     
+      if (error.message.includes('Failed to fetch')) {
+        userMessage = '⚠️ Unable to connect to server. Please check your connection.';
+      } else if (error.message.includes('timeout')) {
+        userMessage = '⏱️ Request timed out. Please try again.';
+      }
+     
+      return userMessage;
+    }
+
+    // User Form Submission
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+     
+      const submitBtn = document.getElementById('submitBtnText');
+      const spinner = document.getElementById('submitBtnSpinner');
+     
+      submitBtn.classList.add('d-none');
+      spinner.classList.remove('d-none');
+
+      try {
+        const formData = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          address: document.getElementById('address').value,
+          dob: document.getElementById('dob').value,
+          gender: document.getElementById('gender').value,
+          state: document.getElementById('state').value
+        };
+
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) throw new Error(`Server responded with ${response.status}`);
+       
+        const data = await response.json();
+        showAlert('formAlert', '✅ Information saved successfully!', 'success');
+        document.getElementById('userForm').reset();
+       
+      } catch (error) {
+        const errorMsg = handleError(error, 'User Form Submission');
+        showAlert('formAlert', errorMsg, 'danger');
+      } finally {
+        submitBtn.classList.remove('d-none');
+        spinner.classList.add('d-none');
+      }
+    });
+
+    // Feedback Form Submission
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+     
+      const submitBtn = document.getElementById('feedbackBtnText');
+      const spinner = document.getElementById('feedbackBtnSpinner');
+     
+      submitBtn.classList.add('d-none');
+      spinner.classList.remove('d-none');
+
+      try {
+        const feedbackData = {
+          name: document.getElementById('feedbackName').value,
+          feedback: document.getElementById('feedback').value
+        };
+
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(feedbackData)
+        });
+
+        if (!response.ok) throw new Error(`Server responded with ${response.status}`);
+       
+        showAlert('feedbackAlert', '✅ Thank you! Your feedback has been submitted.', 'success');
+        document.getElementById('feedbackForm').reset();
+       
+      } catch (error) {
+        const errorMsg = handleError(error, 'Feedback Submission');
+        showAlert('feedbackAlert', errorMsg);
+      }
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const submitBtn = document.getElementById('loginBtnText');
+  const spinner = document.getElementById('loginBtnSpinner');
+
+  submitBtn.classList.add('d-none');
+  spinner.classList.remove('d-none');
+
+  try {
+    const loginData = {
+      loginId: document.getElementById('loginId').value,
+      password: document.getElementById('password').value
+    };
+
+    const response = await fetch('/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(loginData)
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      showAlert('loginAlert', '✅ Login successful!', 'success');
+      // Redirect to admin page
+      setTimeout(() => window.location.href = '/admin/dashboard', 1000);
+    } else {
+      showAlert('loginAlert', '❌ Invalid credentials', 'danger');
+    }
+
+  } catch (error) {
+    const errorMsg = handleError(error, 'Admin Login');
+    showAlert('loginAlert', errorMsg, 'danger');
+  } finally {
+    submitBtn.classList.remove('d-none');
+    spinner.classList.add('d-none');
+  }
+});
+
+
 function loginAdmin() {
   const loginId = document.getElementById("loginId").value;
   const password = document.getElementById("password").value;
@@ -173,7 +366,7 @@ function loginAdmin() {
   .then(res => res.json())
   .then(data => {
     if (data.success) {
-      window.location.href = "admin.html";
+      window.location.href = "/admin/dashboard";
     } else {
       document.getElementById("loginError").innerText = "Invalid Login ID or Password ❌";
     }
@@ -182,7 +375,6 @@ function loginAdmin() {
     document.getElementById("loginError").innerText = "Server error ❌";
   });
 }
-</script>
-
+    </script>
 </body>
 </html>

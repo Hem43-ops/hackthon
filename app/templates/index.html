@@ -78,31 +78,43 @@
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label for="name" class="form-label fw-bold">Full Name *</label>
-                <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+                <input type="text" class="form-control" id="name" placeholder="Enter your full name" name="name" required>
               </div>
               <div class="col-md-6 mb-3">
                 <label for="email" class="form-label fw-bold">Email Address *</label>
-                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" name="email" required>
               </div>
             </div>
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label for="phone" class="form-label fw-bold">Phone Number *</label>
-                <input type="tel" class="form-control" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                <input type="tel" class="form-control" id="phone" placeholder="+91 XXXXX XXXXX" name="phone" required>
               </div>
               <div class="col-md-6 mb-3">
                 <label for="dob" class="form-label fw-bold">Date of Birth</label>
-                <input type="date" class="form-control" id="dob">
+                <input type="date" class="form-control" id="dob" name="dob">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="edu" class="form-label fw-bold">Education</label>
+                <input type="text" class="form-control" id="edu" name="edu">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="skill" class="form-label fw-bold">Skill</label>
+                <input type="text" class="form-control" id="skill" name="skill">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="intrest" class="form-label fw-bold">Intrest</label>
+                <input type="text" class="form-control" id="intrest" name="intrest">
               </div>
             </div>
             <div class="mb-3">
               <label for="address" class="form-label fw-bold">Address</label>
-              <textarea class="form-control" id="address" rows="2" placeholder="Enter your address"></textarea>
+              <textarea class="form-control" id="address" rows="2" placeholder="Enter your address" name="address"></textarea>
             </div>
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label for="gender" class="form-label fw-bold">Gender</label>
-                <select class="form-select" id="gender">
+                <select class="form-select" id="gender" name="gender">
                   <option selected disabled>Choose...</option>
                   <option>Male</option>
                   <option>Female</option>
@@ -111,7 +123,7 @@
               </div>
               <div class="col-md-6 mb-3">
                 <label for="state" class="form-label fw-bold">State</label>
-                <select class="form-select" id="state">
+                <select class="form-select" id="state" name="state">
                   <option selected disabled>Select your state</option>
                   <option>Odisha</option>
                   <option>Maharashtra</option>
@@ -239,46 +251,6 @@
     }
 
     // User Form Submission
-    document.getElementById('userForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-     
-      const submitBtn = document.getElementById('submitBtnText');
-      const spinner = document.getElementById('submitBtnSpinner');
-     
-      submitBtn.classList.add('d-none');
-      spinner.classList.remove('d-none');
-
-      try {
-        const formData = {
-          name: document.getElementById('name').value,
-          email: document.getElementById('email').value,
-          phone: document.getElementById('phone').value,
-          address: document.getElementById('address').value,
-          dob: document.getElementById('dob').value,
-          gender: document.getElementById('gender').value,
-          state: document.getElementById('state').value
-        };
-
-        const response = await fetch('/api/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
-        });
-
-        if (!response.ok) throw new Error(`Server responded with ${response.status}`);
-       
-        const data = await response.json();
-        showAlert('formAlert', '✅ Information saved successfully!', 'success');
-        document.getElementById('userForm').reset();
-       
-      } catch (error) {
-        const errorMsg = handleError(error, 'User Form Submission');
-        showAlert('formAlert', errorMsg, 'danger');
-      } finally {
-        submitBtn.classList.remove('d-none');
-        spinner.classList.add('d-none');
-      }
-    });
 
     // Feedback Form Submission
     document.getElementById('feedbackForm').addEventListener('submit', async (e) => {

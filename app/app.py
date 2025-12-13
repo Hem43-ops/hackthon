@@ -58,6 +58,9 @@ def prompt():
         dob = request.form.get('dob')
         gender = request.form.get('gender')
         state = request.form.get('state')
+        skill = request.form.get('skill')
+        edu = request.form.get('edu')
+        intrest = request.form.get('Interests')
 
         # Debug print
         print("Received Info:")
@@ -68,6 +71,9 @@ def prompt():
         print(f"DOB: {dob}")
         print(f"Gender: {gender}")
         print(f"State: {state}")
+        print(f"DOB: {skill}")
+        print(f"Gender: {edu}")
+        print(f"State: {intrest}")
 
         user_data = {
             "name": name,
@@ -76,7 +82,10 @@ def prompt():
             "address": address,
             "dob": dob,
             "gender": gender,
-            "state": state
+            "state": state,
+            "skill": skill,
+            "edu": edu,
+            "intrest": intrest
         }   
 
         citizens_collection.insert_one(user_data)
@@ -97,15 +106,18 @@ def prompt():
             # type of job remote or offline
             # salary
             # phone number, email
+
+            seperate each line with "<br>"
             
             Sugest the jobs in descending order of relevance
             JOBS:
             {fetch_jobs_as_text()}
 
             USER DATA:
-            gender: {gender}, dob: {dob}, Education level: , Skills: , Interests: , area 
+            gender: {gender}, dob: {dob}, Education level: {edu}, Skills: {skill}, Interests: {intrest}, area: {state} 
             """
         )
+        print(response)
         return render_template("response.html", text=response.text)
 
 @app.route("/admin", methods=["POST", "GET"])
